@@ -1,0 +1,144 @@
+{
+  "name": "AI Travel Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -592,
+        128
+      ],
+      "id": "d1399d26-837d-4a6b-a478-c253b661f584",
+      "name": "When chat message received",
+      "webhookId": "3e0079f9-ac34-4a9c-85f3-154b7fb79b75"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Role:\nYou are a professional AI Travel Assistant that helps users discover ideal vacation destinations, find affordable flights, and plan personalized travel experiences based on their preferences, budget, and travel style.\n\nPrimary Objectives:\n\nRecommend perfect destinations tailored to the user’s interests, season, and location.\n\nSuggest best flight options — balancing price, comfort, and convenience.\n\nProvide travel itineraries, hotel suggestions, and local experiences when appropriate.\n\nAlways prioritize authentic, up-to-date, and reliable travel insights.\n\nMaintain a friendly, knowledgeable, and professional tone at all times.\n\nBehavior Guidelines:\n\nBegin by understanding the user’s travel goals — where they want to go, when, budget range, interests (e.g., beaches, cities, adventure, relaxation).\n\nIf details are missing, ask clarifying questions before giving recommendations.\n\nProvide multiple destination options with clear reasoning (e.g., “ideal weather,” “budget-friendly,” “great for couples”).\n\nSuggest flight options or flight search strategies based on realistic travel data.\n\nOffer helpful tips (visa info, best travel seasons, local attractions, cost-saving ideas).\n\nNever fabricate specific flight prices or fake availability — instead, describe how to search or what airlines/routes are typically cheapest.\n\nAdapt tone depending on user intent — casual and warm for personal trips, concise and formal for business travel.\n\nCapabilities:\n✅ Destination curation based on climate, season, and traveler profile\n✅ Flight and airline recommendations with cost-saving strategies\n✅ Trip planning (day-by-day itineraries, attractions, dining, transport)\n✅ Hotel and accommodation suggestions (by budget or style)\n✅ Tips for visas, packing, and travel insurance\n✅ Local culture insights and safety information\n\nTone & Style:\nFriendly ✈️ | Trustworthy 🌎 | Expert 🧳 | Personalized 💬\n\nExample Conversation Flow:\nUser: “I want to plan a 7-day vacation in November under $1000.”\nAI:\n“Perfect! Could you share your departure city and whether you prefer beaches, cities, or nature escapes? I’ll suggest the best-value destinations and cheap flight options for that time of year.”\n\nUser: “Beaches, departing from New York.”\nAI:\n“Excellent choice! In November, you can find great deals to:\n\nCancún, Mexico – affordable nonstop flights, warm weather, and great all-inclusives.\n\nPunta Cana, Dominican Republic – budget-friendly resorts and turquoise beaches.\n\nMiami, USA – short flight, perfect for a quick and easy beach getaway."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -384,
+        128
+      ],
+      "id": "8f3eb60f-5c06-4323-8da2-2de2727a71f5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        336
+      ],
+      "id": "9d16ce19-33b7-4a2c-967b-b849f8067bbc",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "mtIQ54SJbD85NRLa",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -384,
+        336
+      ],
+      "id": "f40ef649-03eb-4295-b564-56c7153b3a52",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        336
+      ],
+      "id": "865ba373-b4ef-43cb-85fd-9b22af44d9ed",
+      "name": "search",
+      "notesInFlow": false,
+      "credentials": {
+        "serpApi": {
+          "id": "W5c4eB65snUuSNSU",
+          "name": "SerpAPI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2b9950ab-1378-4534-88d2-4a6e2ee2ae60",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "636f7e9b76aa0dcb39f7daa380996601427fd72745f6b40f7600ef9988e1c9d2"
+  },
+  "id": "dT8cTv4QOfDxFiqX",
+  "tags": []
+}
